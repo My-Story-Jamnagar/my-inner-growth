@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Inner Growth</title>
+<meta name="theme-color" content="#0d5c63">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,24 +15,23 @@
   <div id="days" role="img" aria-label="28 દિવસની સફર"></div>
 </header>
 <main>
-  <p id="offline" hidden>ઇન્ટરનેટ નથી. આ તબક્કે offline save ઉપલબ્ધ નથી.</p>
+  <p id="net" role="status"></p>
   <section id="login">
-    <h2>તમારા Google account થી પ્રવેશ કરો</h2>
+    <p>Sync કરવા Google account થી પ્રવેશ કરો.</p>
     <div id="google-button"></div>
   </section>
-  <section id="test" hidden>
-    <h2>જોડાણની ચકાસણી</h2>
-    <label for="note">Test નોંધ (સાચી અંગત વાત હમણાં ન લખો)</label>
-    <textarea id="note" rows="4" maxlength="2000"></textarea>
-    <button id="save">Google Sheet માં સાચવો</button>
-    <button id="read" class="plain">Sheet માંથી ફરી વાંચો</button>
-    <p id="result"></p>
+  <section>
+    <label for="note">આજની નોંધ (લખતાં જ આ ફોનમાં સચવાય છે)</label>
+    <textarea id="note" rows="6" maxlength="10000"></textarea>
+    <button id="sync">Sync કરો</button>
+    <button id="new" class="plain">નવી નોંધ શરૂ કરો</button>
+    <p id="status" role="status"></p>
+    <h2>મારી નોંધો</h2>
+    <div id="list"></div>
   </section>
-  <p id="status" role="status"></p>
   <footer id="version"></footer>
 </main>
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script src="https://accounts.google.com/gsi/client" async onload="startLogin()"></script>
 </body>
 </html>
