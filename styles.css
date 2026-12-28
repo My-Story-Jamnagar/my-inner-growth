@@ -1,0 +1,19 @@
+:root{--paper:#eef4f1;--card:#fff;--ink:#17302f;--peacock:#0d5c63;--leaf:#8fbf5a;--warn:#8a4b00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Noto Sans Gujarati",system-ui,sans-serif}
+header{background:var(--peacock);color:#fff;padding:24px 20px}
+h1{margin:0;font-size:1.7rem}
+header p{margin:0 0 16px}
+h2{font-size:1.15rem}
+#days{display:grid;grid-template-columns:repeat(7,14px);gap:8px}
+#days span{height:14px;border:2px solid var(--leaf);border-radius:50%}
+main{max-width:560px;margin:auto;padding:16px}
+textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--peacock);border-radius:8px;background:var(--card);color:var(--ink)}
+button{display:block;width:100%;min-height:48px;margin-top:12px;font:inherit;border:2px solid var(--peacock);border-radius:8px;background:var(--peacock);color:#fff}
+button.plain{background:transparent;color:var(--peacock)}
+button:disabled{opacity:.45}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf)}
+#result{white-space:pre-wrap;overflow-wrap:anywhere}
+#offline{color:var(--warn)}
+footer{font-size:.8rem;margin-top:32px}
+[hidden]{display:none!important}

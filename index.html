@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Inner Growth</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>My Inner Growth</h1>
+  <p>મારી જાત સાથેની સફર</p>
+  <div id="days" role="img" aria-label="28 દિવસની સફર"></div>
+</header>
+<main>
+  <p id="offline" hidden>ઇન્ટરનેટ નથી. આ તબક્કે offline save ઉપલબ્ધ નથી.</p>
+  <section id="login">
+    <h2>તમારા Google account થી પ્રવેશ કરો</h2>
+    <div id="google-button"></div>
+  </section>
+  <section id="test" hidden>
+    <h2>જોડાણની ચકાસણી</h2>
+    <label for="note">Test નોંધ (સાચી અંગત વાત હમણાં ન લખો)</label>
+    <textarea id="note" rows="4" maxlength="2000"></textarea>
+    <button id="save">Google Sheet માં સાચવો</button>
+    <button id="read" class="plain">Sheet માંથી ફરી વાંચો</button>
+    <p id="result"></p>
+  </section>
+  <p id="status" role="status"></p>
+  <footer id="version"></footer>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async onload="startLogin()"></script>
+</body>
+</html>
