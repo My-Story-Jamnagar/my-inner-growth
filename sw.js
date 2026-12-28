@@ -1,5 +1,5 @@
-const CACHE = 'inner-growth-0.2.0';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'inner-growth-0.3.0';
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'lessons.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('inner-growth-') && k !== CACHE).map(k => caches.delete(k))))

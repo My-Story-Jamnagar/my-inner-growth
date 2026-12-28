@@ -1,4 +1,4 @@
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 const $ = id => document.getElementById(id);
 let idToken = '', db, currentId, syncing = false;
 
@@ -41,6 +41,30 @@ async function saveDraft() {
     $('status').textContent = 'આ ફોનમાં સચવાયું. Sync બાકી છે.';
     render();
   } catch (e) { $('status').textContent = 'ફોનમાં સાચવી ન શકાયું! લખાણ copy કરી લો.'; }
+}
+
+const dayId = () => 'course-day-' + String($('day').value).padStart(2, '0');
+
+async function saveDay(toggle) {
+  const id = dayId(), text = $('answer').value, now = new Date().toISOString();
+  try {
+    await change(id, old => {
+      const n = old || { recordId: id, revision: 0, createdAt: now, entryDate: new Date().toLocaleDateString('en-CA') };
+      const done = toggle ? !n.done : !!n.done;
+      return { ...n, freeNotes: text, done, completedAt: done ? n.completedAt || now : '', updatedAt: now, dirty: true };
+    });
+    $('status').textContent = 'આ ફોનમાં સચવાયું. Sync બાકી છે.';
+    render();
+  } catch (e) { $('status').textContent = 'ફોનમાં સાચવી ન શકાયું! લખાણ copy કરી લો.'; }
+}
+
+async function showDay() {
+  const i = $('day').value - 1;
+  const n = (await allNotes()).find(x => x.recordId === dayId());
+  $('lesson').textContent = LESSONS[i] ? LESSONS[i][0] : 'આ દિવસનો પાઠ હવે પછી ઉમેરાશે.';
+  $('task').textContent = LESSONS[i] ? LESSONS[i][1] : 'તમારી નોંધ';
+  $('answer').value = n ? n.freeNotes : '';
+  $('complete').textContent = n && n.done ? 'પૂર્ણ થયું (બદલવા દબાવો)' : 'આ દિવસ પૂર્ણ કરો';
 }
 
 async function sync() {
@@ -93,6 +117,7 @@ async function resolve(n, choice) {
   if (choice === 'both') {
     const copy = { ...n, recordId: crypto.randomUUID(), revision: 0, dirty: true };
     delete copy.conflict;
+    delete copy.done;
     await change(copy.recordId, () => copy);
   }
   await change(n.recordId, old => {
@@ -110,10 +135,15 @@ async function render() {
   const current = notes.find(n => n.recordId === currentId);
   if (current && !current.dirty && $('note').value !== current.freeNotes) $('note').value = current.freeNotes;
   $('list').textContent = '';
-  for (const n of notes) {
+  const byId = Object.fromEntries(notes.map(n => [n.recordId, n]));
+  [...$('days').children].forEach((dot, i) => dot.classList.toggle('done', !!byId['course-day-' + String(i + 1).padStart(2, '0')]?.done));
+  const day = byId[dayId()];
+  if (day && !day.dirty && $('answer').value !== day.freeNotes) $('answer').value = day.freeNotes;
+  $('complete').textContent = day?.done ? 'પૂર્ણ થયું (બદલવા દબાવો)' : 'આ દિવસ પૂર્ણ કરો';
+  for (const n of notes.filter(x => x.conflict || !x.recordId.startsWith('course-'))) {
     const box = add($('list'), 'div', '');
     box.className = 'note';
-    add(box, 'small', n.entryDate + (n.conflict ? ' · બે અલગ ફેરફાર છે' : n.dirty ? ' · sync બાકી' : ' · sync થયું'));
+    add(box, 'small', (n.recordId.startsWith('course-') ? 'દિવસ ' + Number(n.recordId.slice(-2)) + ' · ' : '') + n.entryDate + (n.conflict ? ' · બે અલગ ફેરફાર છે' : n.dirty ? ' · sync બાકી' : ' · sync થયું'));
     add(box, 'div', n.freeNotes);
     if (n.conflict) {
       add(box, 'small', 'Cloud ની નકલ:');
@@ -153,10 +183,15 @@ addEventListener('offline', showNet);
 
 for (let i = 0; i < 28; i++) $('days').appendChild(document.createElement('span'));
 $('version').textContent = 'App ' + APP_VERSION;
+TITLES.forEach((t, i) => $('day').add(new Option(`દિવસ ${i + 1}: ${t}`, i + 1)));
+$('day').onchange = () => { localStorage.setItem('day', $('day').value); showDay(); };
+$('day').value = localStorage.getItem('day') || 1;
+$('answer').oninput = () => saveDay(false);
+$('complete').onclick = () => saveDay(true);
 $('note').oninput = saveDraft;
 $('sync').onclick = sync;
 $('new').onclick = () => { currentId = undefined; $('note').value = ''; $('note').focus(); };
 
-openDb().then(d => { db = d; render(); showNet(); loadLogin(); navigator.storage?.persist?.(); })
-  .catch(() => { $('note').disabled = true; $('status').textContent = 'આ browser માં સાચવી શકાતું નથી. Incognito બંધ કરો.'; });
+openDb().then(d => { db = d; showDay(); render(); showNet(); loadLogin(); navigator.storage?.persist?.(); })
+  .catch(() => { $('note').disabled = $('answer').disabled = true; $('status').textContent = 'આ browser માં સાચવી શકાતું નથી. Incognito બંધ કરો.'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

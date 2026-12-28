@@ -21,6 +21,14 @@
     <div id="google-button"></div>
   </section>
   <section>
+    <h2>28 દિવસનો કોર્સ</h2>
+    <select id="day" aria-label="દિવસ પસંદ કરો"></select>
+    <p id="lesson"></p>
+    <label for="answer" id="task"></label>
+    <textarea id="answer" rows="5" maxlength="10000"></textarea>
+    <button id="complete"></button>
+  </section>
+  <section>
     <label for="note">આજની નોંધ (લખતાં જ આ ફોનમાં સચવાય છે)</label>
     <textarea id="note" rows="6" maxlength="10000"></textarea>
     <button id="sync">Sync કરો</button>
@@ -32,6 +40,7 @@
   <footer id="version"></footer>
 </main>
 <script src="config.js"></script>
+<script src="lessons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

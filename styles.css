@@ -16,6 +16,8 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf)}
 #result{white-space:pre-wrap;overflow-wrap:anywhere}
 #offline{color:var(--warn)}
 footer{font-size:.8rem;margin-top:32px}
+select{width:100%;min-height:48px;font:inherit}
+#days span.done{background:var(--leaf)}
 [hidden]{display:none!important}
 .note{background:var(--card);border-radius:8px;padding:12px;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .note small{display:block;color:var(--peacock)}
